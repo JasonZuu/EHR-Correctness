@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.env
+.venv/
+runtime/
+audit/
+inference/
+results/
+models/
+*.sqlite3*
+*.log

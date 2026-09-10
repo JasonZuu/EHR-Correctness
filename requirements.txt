@@ -1,0 +1,15 @@
+# Shared numerical and tabular dependencies.
+numpy==2.3.5
+scipy==1.18.1
+scikit-learn==1.9.0
+polars==1.44.2
+
+# Answer-only uncertainty scoring; model weights are supplied separately.
+torch==2.13.0
+transformers==5.15.1
+rouge-score==0.1.2
+
+# Text and image inference; requires a compatible GPU/CUDA environment.
+# vLLM must resolve against the shared versions above; this is not a lock file.
+vllm
+Pillow==11.3.0

@@ -1,0 +1,17 @@
+group,example_id,weight,human_correct,correct_exact,correct_semantic,ue_self_certainty,ue_logtoku,ue_answer_entropy,ue_semantic_entropy
+synthetic_a,0,1,1,1,1,0.0,0.125,0.25,0.375
+synthetic_a,1,2,1,1,1,0.125,0.25,0.375,0.5
+synthetic_a,2,3,1,1,1,0.25,0.375,0.5,0.625
+synthetic_a,3,1,1,1,0,0.375,0.5,0.625,0.75
+synthetic_a,4,2,0,0,1,0.5,0.625,0.75,0.875
+synthetic_a,5,3,0,0,0,0.625,0.75,0.875,0.0
+synthetic_a,6,1,0,0,0,0.75,0.875,0.0,0.125
+synthetic_a,7,2,0,0,0,0.875,0.0,0.125,0.25
+synthetic_b,0,1,1,1,1,0.0,0.125,0.25,0.375
+synthetic_b,1,2,1,1,1,0.125,0.25,0.375,0.5
+synthetic_b,2,3,1,1,1,0.25,0.375,0.5,0.625
+synthetic_b,3,1,1,1,0,0.375,0.5,0.625,0.75
+synthetic_b,4,2,0,0,1,0.5,0.625,0.75,0.875
+synthetic_b,5,3,0,0,0,0.625,0.75,0.875,0.0
+synthetic_b,6,1,0,0,0,0.75,0.875,0.0,0.125
+synthetic_b,7,2,0,0,0,0.875,0.0,0.125,0.25

@@ -1,0 +1,114 @@
+<!doctype html>
+<!-- Anonymous annotation interface: display model outputs and collect human judgements. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Clinical Correctness Review</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <section id="setupView" class="setup-shell">
+    <main class="setup-card">
+      <div class="brand-mark">CC</div>
+      <p class="eyebrow">CLINICAL CORRECTNESS</p>
+      <h1>Clinical Correctness Review</h1>
+      <p class="setup-intro">This tool runs locally and does not upload data. Select a dataset and review role to assess each response in your browser. Progress is saved automatically.</p>
+
+      <form id="setupForm" class="setup-form">
+        <label>
+          <span>Reviewer ID</span>
+          <input id="reviewerId" name="reviewerId" maxlength="80" required placeholder="e.g. dr_smith">
+        </label>
+        <label>
+          <span>Dataset</span>
+          <select id="datasetSelect" required></select>
+        </label>
+        <select id="modeSelect" class="hidden" aria-hidden="true">
+          <option value="audit">Review 50 natural outputs for one dataset-model group</option>
+        </select>
+        <label>
+          <span>Role</span>
+          <select id="roleSelect" required></select>
+        </label>
+        <div id="protocolHint" class="protocol-hint"></div>
+        <button class="primary wide" type="submit">Start reviewing</button>
+      </form>
+    </main>
+  </section>
+
+  <div id="workspaceView" class="workspace hidden">
+    <header class="topbar">
+      <div class="topbar-title">
+        <button id="backToSetup" class="icon-button" title="Back to task selection" aria-label="Back to task selection">←</button>
+        <div>
+          <p id="sessionMode" class="eyebrow"></p>
+          <h1 id="sessionDataset">Review workspace</h1>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <span id="saveState" class="save-state">Saved</span>
+        <button id="exportButton" class="secondary">Export CSV</button>
+      </div>
+    </header>
+
+    <div class="progress-wrap">
+      <div class="progress-meta">
+        <span id="progressText">0 / 0 recorded</span>
+        <span id="positionText">No item</span>
+      </div>
+      <div class="progress-track"><div id="progressBar" class="progress-bar"></div></div>
+    </div>
+
+    <div class="workspace-grid">
+      <aside class="sidebar">
+        <div class="filter-stack">
+          <label class="search-label">
+            <span>Find ID</span>
+            <input id="searchInput" placeholder="Enter an ID">
+          </label>
+          <label class="check-row">
+            <input id="pendingOnly" type="checkbox">
+            <span>Show unreviewed / flagged only</span>
+          </label>
+        </div>
+        <div id="itemList" class="item-list" aria-label="Review item list"></div>
+      </aside>
+
+      <main class="annotation-main">
+        <div id="emptyState" class="empty-state hidden">No items match the current filters.</div>
+        <article id="annotationCard" class="annotation-card">
+          <div class="item-heading">
+            <div>
+              <p id="itemType" class="eyebrow"></p>
+              <h2 id="itemId"></h2>
+            </div>
+            <label class="followup-toggle">
+              <input id="needsFollowup" type="checkbox">
+              <span>Flag for follow-up</span>
+            </label>
+          </div>
+
+          <section id="sourceContent" class="source-content"></section>
+          <section id="comparisonPanel" class="comparison-panel hidden"></section>
+
+          <form id="annotationForm" autocomplete="off">
+            <div id="auditForm" class="hidden"></div>
+          </form>
+
+          <footer class="card-footer">
+            <button id="previousButton" class="secondary" type="button">← Previous</button>
+            <span class="shortcut-help">Use 1–3 to choose · Ctrl/⌘ + Enter to save and continue</span>
+            <button id="saveNextButton" class="primary" type="button">Save and next →</button>
+          </footer>
+        </article>
+      </main>
+    </div>
+  </div>
+
+  <script src="/app.js" defer></script>
+</body>
+</html>
