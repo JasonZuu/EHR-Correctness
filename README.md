@@ -1,4 +1,4 @@
-# Anonymous Repo of Clinical Correctness for Uncertainty Estimation
+# Rethinking Correctness for Uncertainty Estimation in Clinical Prediction with Vision–Language Models
 
 A code package for anonymous review, covering text/image inference, four uncertainty estimation (UE) baselines, two axes for evaluating correctness criteria, and a local annotation interface. 
 
